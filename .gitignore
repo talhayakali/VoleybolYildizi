@@ -12,3 +12,4 @@ sunum/*.mp4
 sunum/*.pptx
 *.jpeg
 *.apk
+!oynanis.mp4

@@ -3,7 +3,7 @@
 16 yaşında başlayan bir voleybolcunun 2. Lig'den millî takıma uzanan mobil kariyer oyunu.
 
 - **Oyna (tarayıcı):** https://talhayakali.github.io/VoleybolYildizi/
-- **Oynanış videosu:** [Sürümler](https://github.com/talhayakali/VoleybolYildizi/releases)
+- **Oynanış videosu:** https://talhayakali.github.io/VoleybolYildizi/video.html
 
 ## Öne çıkanlar
 
