@@ -1,0 +1,19 @@
+{
+  "name": "voleybol-yildizi",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Voleybol Yıldızı – kariyer oyunu (tek dosya index.html, Android WebView)",
+  "scripts": {
+    "build": "bash build.sh",
+    "test": "node .claude/testharness.js",
+    "tur": "node .claude/gez.js tur",
+    "vendor": "node vendor/build-vendor.mjs && node vendor/build-fonts.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.2.0",
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "esbuild": "^0.28.0",
+    "playwright-core": "^1.57.0",
+    "three": "^0.187.0"
+  }
+}

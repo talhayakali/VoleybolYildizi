@@ -1,0 +1,14 @@
+node_modules/
+android/.gradle/
+android/app/build/
+android/build/
+.idea/caches/
+android/local.properties
+
+# Yayın deposu
+.claude/shots/
+yedek/
+sunum/*.mp4
+sunum/*.pptx
+*.jpeg
+*.apk

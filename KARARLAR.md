@@ -1,0 +1,67 @@
+# KARARLAR – v3 Gece Sürümü
+Gece boyunca kendi başıma verdiğim kararlar (her satır bir karar).
+
+- Proje `VoleyballStar.rar` arşivinden `Oyunn/VoleyballStar/` klasörüne açıldı; git deposu burada kuruldu.
+- Bu makinede Android SDK yok, Java 8 var (AGP 8.13 için Java 17 gerekir) → APK derleme adımı atlandı, ILERLEME.md'ye not düşüldü.
+- Test ve paketleme araçları (three, esbuild, playwright-core, @fontsource) OneDrive'ı şişirmesin diye proje dışına (geçici klasör) kuruldu; projede yalnızca `vendor/` çıktıları ve `package.json` duruyor.
+- Playwright tarayıcı indirmek yerine makinede kurulu Microsoft Edge'i kullanıyor (`channel: "msedge"`).
+- `node .claude/testharness.js` tarayıcısız çalışacak şekilde yeniden yazıldı (Node `vm` + sahte DOM). Böylece bağımlılık gerektirmiyor ve 4 pozisyon × 3 beceri × 5+ sezon birkaç saniyede bitiyor. Gerçek tarayıcı turu ayrı: `.claude/gez.js`.
+- MainActivity onPause içindeki `window.S` her zaman undefined'dı (üst düzey `let` window'a eklenmez) → kayıt hiç tetiklenmiyordu; `typeof S` ile düzeltildi.
+- Faz 3: Kritik an kuralları görselden ayrı bir motor (shotlogic.js) olarak yazıldı; 3D, 2D yedek ve test botu aynı sonuç olasılıklarını kullanır, böylece denge harness ile ölçülebilir.
+- Faz 3: Dikey portre ekranda FP görüş alanı dar olduğu için smaç kamerası temas noktasının biraz arkasında/üstünde tutuldu; file dokusu FP sırasında %42 opak yapıldı (karşı saha görünsün).
+- Faz 3: Servis nişanı göreli sürüklemeyle (yukarı = derin) ve köşedeki mini haritayla yapılır; servis çizgisinin arkasından bakışta saha çok basık göründüğü için kamera nişan anında yükselir.
+- Faz 3: Bot (k=0.8) smaçta ~%75-85 sayı alıyor; gerçek oyuncu dokunmatikte daha az isabetli olacağı için kabul edildi. Maç puanı eğimi 0.42→0.32 düşürüldü (ortalama 6.3–8.7).
+- Faz 4: Blok/defans/pas anlarında okuma ve giriş sırasında oyun zamanı %32 hızda akar (yavaş çekim); giriş gerçek zamanlı olduğu için dokunmatikte oynanabilir.
+- Faz 4: Pasör kamerası gerçek pasör gibi file boyunca sol antene bakar; arkadaki sağ kanat (arka pas) için "aşağı kaydır" kullanılır.
+- Faz 4: Antrenman drillerinde blok/defans/pas için eski hızlı zamanlama/refleks oyunları korundu (kısa tekrar için); maç içi anlar yeni sistemdedir.
+- Faz 5: Dikey ekranda yan yayın kamerası sahayı çok küçülttüğü için ralli kamerası sahanın arkasından ve yüksekten bakar (TV'deki uç kamera gibi).
+- Faz 5: a3start çift requestAnimationFrame zinciri oluşturabiliyordu (fps 1100 görünüyordu); döngü kimliğiyle tek zincire indirildi.
+- Faz 5: Orta hızda her ralli 3D'de ~1.8 sn (pas→smaç→sevinç); hedef 4–6 dk maç süresi için.
+- Faz 6: Yüzlerce metindeki emojiyi elle değiştirmek yerine çizim anında çalışan emoji→SVG dönüştürücü yazıldı (ui.js); yeni metinler de otomatik dönüşür. Seçim kutularında (option) emoji yalnızca silinir.
+- Faz 6: Tema mevcut sınıfların üzerine (style.css sonuna) yazıldı; eski stil kuralları geriye dönük güvenlik için kaldı.
+- Faz 6: Dükkan alt sekmeye sığmadığı için üst bilgideki sepet düğmesine taşındı (Durum sayfasında da kısayolu var).
+- Faz 7: Tavla 15 pul yerine 4'er pullu "hızlı tavla" yapıldı (mobilde 1–2 dakikalık oyun; vurma/kapı/mars kuralları korunur).
+- Faz 7: Plaj voleybolu ayrı bir oyun motoru yerine mevcut 3D smaç/servis anlarını plaj teması + 2v2 savunma kurgusuyla kullanır (aynı kurallar, sıfır yeni bağımlılık).
+- Faz 7: Tüm mini oyunlar actGame() üzerinden 0..1 kalite döndürür; test botu bu tek noktayı taklit eder.
+- Faz 7: Haftada en çok 2 yan aktivite (enerji ekonomisi ve antrenman/maç dengesini bozmasın diye).
+- Faz 7: Kayıt sürümü v5'e çıkarıldı (S.act; Faz 9'daki S.look aynı sürüme girer).
+- Faz 8: Galibiyet oranlarını takım simülasyonuna dokunmadan, yalnızca kritik an zorluğunu lig kademesiyle ölçekleyerek düşürdüm (kariyerdeki ilerleme hissi korunur, üst ligler gerçekten zorlaşır).
+- Faz 8: APK adımı atlandı (Android SDK yok); kurulum yapmak yerine gece görevinin geri kalanına öncelik verildi.
+- Faz 9 (ses): Ses dosyası yerine tamamen sentezlenmiş Web Audio seçildi (boyut 0, çevrimdışı); seyirci uğultusu 3 bantlı filtrelenmiş gürültü + yavaş LFO, kritik anda ritmik alkış.
+- Faz 9 (görünüm): Görünüm, kariyer başında bir kez sorulur ve Ev'deki portreye dokunarak değiştirilir; WebGL yoksa aynı renklerle SVG figür çizilir. S.look kayıt v5'te zaten tanımlı alan (myLook varsayılanlarla birleştirir).
+- Faz 9 (atmosfer): Tribün doluluğu lig kademesi + iç saha + güçlü rakip + hype + sezon sonu ile hesaplanır; ev sahibinin rengi salona (vurgu, duvar tonu, zemin yazısı) yansır; dolu salonda (≥%90) ışık huzmeleri, maç sayısında/galibiyette renkli ışık şovu.
+- Faz 10 (kontrol): Güç çubuğu + çizgi yerine tek hareket seçildi; hedef kısa olduğunda vuruş kendiliğinden yumuşar, böylece hızlı çizmek fileye takılma cezası olmaz. Manşette bırakma zamanı aranmaz, yalnızca yer önemlidir.
+- Faz 10 (servis): Zıplama servisi yüksek temas + üstten falso ile hesaplanır (eski düz hesapta sert servis hep fileye takılıyordu); float kısa hedefte yaylanır, fileyi geçer ama kolay karşılanır.
+- Faz 10 (yazı tipi): Yeni font eklenmedi; dosyayı 2 MB altında tutmak için gömülü Barlow kullanıldı.
+- Faz 11 (rotasyon): Kodda kadın/erkek ayrımı olan bir rotasyon yoktu; iki modda da ortak olan 3D ralli yoluna gerçek rotasyon eklendi (side-out'ta saat yönünde dönüş, 1 numara servis atar, her set başlangıç dizilişi). Servis vurulunca oyuncular görev yerlerine (FORM) geçer, böylece kritik anlar ve hücum rolleri değişmedi. Kritik an seçimi (servis anı vb.) rotasyona bağlanmadı (denge korunsun diye).
+- Faz 11 (pas): Zamanlama halkası yerine renk göstergesi: basılı tutarken kırmızı↔yeşil gidip gelir; yeşil %100, sarı→turuncu %60→%10, kırmızı %1. Başarısız pas kırmızıda çift vuruş (sayı kaybı), sarı/turuncuda zayıf pas (ralli sürer). Bot aynı modeli kullanır.
+- Faz 11 (arayüz): Kayıt varken Yeni Kariyer formu katlanır, "Emin misin?" penceresinde ilk seçenek "Vazgeç". Durum'daki hizmet düğmesi Köy Kahvaltısı / Türk Hamamı / Buz Banyosu / Yoga arasında 3 sn'de döner; basılı tutulurken döngü durur.
+- Faz 12 (animasyon): Blender'a geçilmedi; animasyonlar zaten JS anahtar karelerinde (CLIPS/POSES). Blokta temas (.62) ve sıçrama penceresi (.32–.94) korunarak kollar daha erken kalkar, simetrik iniş pozu eklendi, süre 1.35→1.18 sn. Manşette platform temastan önce kurulur, süre .95→.80 sn. Kısa mesafede kayma yerine savunma adımı (ayak kayması azalır).
+- Faz 12 (arayüz): Birincil turuncu düğme #c9470f'e koyulaştırıldı (beyaz yazı kontrastı 2.86→4.78). Sonsuz yanıp sönen efektler sınırlandı, 9–10 px yazılar 11 px'e çıktı, günlük ödül ikincil düğme oldu. Ayarlar'a "Hareketleri azalt" eklendi; konfeti, ışık şovu, sayaçlar ve kamera sarsıntısı da bu ayara/sistem tercihine uyar.
+- Faz 12 (isimler): Kullanıcı seçimiyle üst ligde gerçek kulüpler kısaltılmış adlarla (FENERBAH vb., cinsiyete göre ayrı liste). Takımlar sıra numarasıyla tutulduğu için kayıt v6 göçü yalnızca adları değiştirir. Gerçek oyuncu kadroları kullanıcıdan gelecek (src/kadro.js → KADRO); boş takımlara ülkeye uygun kurgusal "Ad S." isimleri üretilir. Tek kısa ad kuralı: teamShort (skor tabelası, maç ekranı, listeler).
+- Faz 12 (isimler): Üst lig kulüp listesi (TR_CLUBS) kullanıcı tarafından onaylandı (21.12.2026).
+
+- Faz 13 (pozisyon): "Pasör Çaprazı" gerçek pozisyon oldu: önde 2 numaradan (sağ kanat, %70), arkada 1 numaradan (back1, %30) hücum; sağ blok (pasörle aynı başlangıç noktası); takımda 3 numaralı yuva. Ağırlıklar smaç 2 / blok 1.3 (diğer pozisyonlarla aynı toplam). Denge testinde diğer pozisyonlarla aynı aralıkta.
+- Faz 13 (ralli): "Ralli sürüyor" sonucunda top oyunda kalır; sırada yine kullanıcının aksiyonu olabilir (RALLY_CHAIN base .34, decay .55, max 3 ek dokunuş). Hücumdan sonra savunma, savunmadan sonra hücum gelir. Olmazsa ralli eski olasılık modeliyle biter. Sayı/servis/rotasyon yalnız zincir bitince bir kez güncellenir.
+- Faz 13 (top): Altı özgün maç topu (logosuz, oyun içi adlar). Resmî Mikasa sayfaları yalnız V200W-CEV için "Green and Yellow" rengini metinle veriyor; V200W'nin rengi sayfa metninde yok, sarı-mavi düzen genel bilgiye dayanıyor. Açılma koşulları mevcut ilerlemeye bağlı, yeni para birimi yok. Fizik aynı.
+- Faz 13 (salon): Ev salonu takım adından deterministik (venueOf): zemin rengi/deseni (6 düzen, biri ahşap), koltuk rengi, reklam sırası, ışık. Kupa ve milli maçlar tarafsız/mevcut temada. Saha ölçüsü, çizgi, file, anten değişmedi.
+- Faz 13 (aktivite çıkışı): Yarıda bırakılan aktivitede ödül yok, kayıt/rekor yok; enerji ve haftalık hak iade edilir (kullanıcı hiçbir şey kazanmadığı için).
+- Faz 13 (arayüz): Hayat ekranındaki "Aktiviteler" düğmesine kodda sabit verilmiş "on" sınıfı kaldırıldı (sekme değil, sayfa açan düğme).
+- Faz 14 (kayıt): Yedek dosyası zarf içinde (biçim adı, kayıt sürümü, tarih, özet, FNV-1a bütünlük kodu). Bozuk/yarım/başka oyunun/yeni sürümün dosyası hiçbir şeyin üzerine yazmaz. Yüklemeden önce iki kariyer karşılaştırılır; eski kariyer `vs_save_prev` olarak saklanır ve Ayarlar'dan geri yüklenir. Bulut yedeği eklenmedi (hesap, sunucu, gizlilik politikası gerekir).
+- Faz 14 (gerçek ad) – GÜNCELLENDİ: Kullanıcı kararıyla (21.12.2026) TÜM liglerde gerçek kulüpler kısaltılmış adla ve 2026–27 gerçek kadroları "Ad S." biçiminde kullanılır; yeni kariyer formundaki seçenek kaldırıldı. Veri: src/gercek.js (her takımın kaynak adresiyle). Uydurma ad yok: kadrosu yayımlanmamış kulüplerde (TR 1. ve 2. Lig) ve emekli olanların yerine gelenlerde oyuncu "No.N" olarak görünür. Eski kayıtlar bir kez (realV=2) gerçek adlara çevrilir. Gerçek kulüplere arma/logo çizilmez. Kısaltma hukuki izin yerine geçmez (YAYIN_HAKLARI_KONTROL.md).
+- Faz 14 (şans oyunları): Rulet/bahis tamamen kaldırıldı; yerine Mini Oyunlar (tavla + Refleks Duvarı). Eski "kumar" görünümü Mini Oyunlar'a yönlenir; `S.c.bet` ve gizli "kumar" başarımı kayıtta durur ama artık kazanılamaz.
+- Faz 14 (oyuncular): 8 özellik (servis, manşet, pas, hücum, blok, savunma, çeviklik, dayanıklılık), pozisyona göre eşit olmayan ağırlıklar. Değerler tohumlu, kayda yazılmaz. Takım etkisi ±4 ile sınırlı: sürpriz payı korunur.
+- Faz 14 (zorluk): Kolay/Normal/Zor = rakip gücü farkı (−7/0/+6) + kritik an zorluğu (−10/0/+8) + rakip servisçinin zayıf karşılayıcını hedefleme olasılığı (%35/60/80). Ölçüm (Smaçör, bot beceri .55, 2 sezon): %94/%76/%67.
+- Faz 14 (mola/değişiklik): FIVB salon kuralı: set başına 2 mola, 6 değişiklik; çıkan oyuncu aynı sette yalnız yerine girenin yerine döner. Libero değişimleri sayılmaz. Mola ve değişiklik sıradaki sayıdan sonra uygulanır (ralli kesilmez).
+- Faz 14 (libero): Libero ön hatta (2–3–4) geçemez; o anda kenardaki ikinci orta oyuncu girer. Kullanıcı liberoysa ön hat rallilerinde kritik an gelmez; arka hatta an sıklığı ×1,85 (maç başı an sayısı korunur).
+- Faz 14 (manşet): A/B/C manşet → hücum seçenekleri (C'de orta hızlı ve arka alan kapalı, blok +1). Kalite önceki dokunuştan ya da karşılayanın manşet puanından; mükemmel manşet sayıyı garanti etmez.
+- Faz 14 (kadro): 12 sabit görev yeri × kuşak modeli (yer başına 3–7 sezon); sezon başına takım başı ~2,7 değişiklik, ad/numara oyuncunun takımdaki süresi boyunca sabit. Kayda yazılmaz.
+- Faz 14 (12 takım): Uygulanmadı, yalnız analiz: 8 takım varsayımı yükselme/düşme dilimlerinde, renk kurallarında (n>=6), sezon sonu metinlerinde (pos>=7), LEAGUE_WEEKS ve kupa haftalarında sabit. Öneri raporda.
+- Faz 14 (ses): Tezahüratlar kod içinde üretilir (kayıt/gerçek kulüp melodisi yok). Genel/tribün/tezahürat ayrı ses kanalları.
+- Faz 14 (video): MediaRecorder + canvas.captureStream, en çok 12 sn, ~2 Mbit/sn; yalnız kullanıcı "Video kaydet"e dokununca, yalnız cihaza kaydedilir.
+- Faz 14 (rekabet): Ezeli rakip yalnız bilinen gerçek rekabetler (Fenerbahçe–Galatasaray, VakıfBank–Eczacıbaşı, Halkbank–Ziraat, Budowlani–ŁKS, Flamengo–Fluminense, Praia–Minas, Cruzeiro–Minas, Bluteon–Suntory). Kurgu eşleşmeler kaldırıldı.
+- Faz 14 (2026–27 değişiklikleri): Efeler Ligi'nde Arkas (1. Lig'e geçti) ve Cizre (ligden ihraç) yerine Onikişubat ve Sungurlu. Aynı kulübün alt lig takımları "-2" ekiyle ayrılır (ECZACIBA-2, THY-2, BAHÇELİEV-2, YEŞİLYURT-2).
+- Faz 14 (logo): Özgün logo (logo/logo.svg): lacivert zemin, hareket izli voleybol topu, küçük yıldız. Marka/kulüp öğesi yok. Android uyarlanabilir simge (ön/arka/tek renk katman) ve web sekme simgesi.
+- Birleştirme (21 Aralık 2026): İki oturumda ayrı gelişen sürümler birleştirildi. Pas: elden çıkan çizgi, renkli isabet göstergesi, kayan blok ve etiketler tek mekanikte. Rotasyon göstergesi, ayağa kalkan tribün ve sayı sevinci yeni sürüme taşındı. Kritik ana pas kalitesi, servis hedefi ve hücum yönü artık doğru aktarılıyor (önce aktarılmıyordu).
+- Kadro listesi: Doğum yılı bilinmeyen gerçek oyuncunun yaşı gösterilmez (1.193 oyuncunun 881'i); 26 yaş yalnız gelişim eğrisinde kullanılır.
+- Sunum: `sunum/` klasöründe PPTX, PDF ve 51 saniyelik oynanış videosu. Rakip bilgileri App Store Türkiye sayfalarından, 21.12.2026.

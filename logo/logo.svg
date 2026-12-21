@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- Voleybol Yıldızı uygulama logosu (özgün): lacivert zemin, hareket izli top, küçük yıldız parıltısı.
+       Android uyarlanabilir simge ölçüsü 108×108; önemli öğeler ortadaki 66 birimlik güvenli alanda. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17407A"/>
+      <stop offset="1" stop-color="#081830"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF8A2B" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FF8A2B" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ball"><circle cx="56" cy="55" r="19"/></clipPath>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <circle cx="56" cy="55" r="30" fill="url(#glow)"/>
+  <!-- hareket izi -->
+  <g stroke="#FF7A1A" stroke-linecap="round" fill="none">
+    <path d="M27 66 L37 62" stroke-width="3.2"/>
+    <path d="M24 74 L36 69" stroke-width="3.2" opacity=".75"/>
+    <path d="M30 81 L39 76" stroke-width="3.2" opacity=".5"/>
+  </g>
+  <!-- top -->
+  <circle cx="56" cy="55" r="19" fill="#FFFFFF"/>
+  <g clip-path="url(#ball)">
+    <g transform="translate(56 55) rotate(0)"><path d="M0 0 C9 -3 15 -11 14 -22" stroke="#0B1F3A" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M0 0 C9 -3 15 -11 14 -22" stroke="#FF7A1A" stroke-width="7.4" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(56 55) rotate(120)"><path d="M0 0 C9 -3 15 -11 14 -22" stroke="#0B1F3A" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M0 0 C9 -3 15 -11 14 -22" stroke="#FFC933" stroke-width="7.4" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(56 55) rotate(240)"><path d="M0 0 C9 -3 15 -11 14 -22" stroke="#0B1F3A" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M0 0 C9 -3 15 -11 14 -22" stroke="#FFFFFF" stroke-width="7.4" fill="none" stroke-linecap="round"/></g>
+  </g>
+  <circle cx="56" cy="55" r="19" fill="none" stroke="#0B1F3A" stroke-width="2"/>
+  <!-- yıldız parıltısı -->
+  <path d="M77 31 L78.6 35.4 L83 37 L78.6 38.6 L77 43 L75.4 38.6 L71 37 L75.4 35.4 Z" fill="#FFC933"/>
+</svg>

@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.voleybolyildizi.app'
+    compileSdk 36
+    compileSdkMinor 1
+
+    defaultConfig {
+        applicationId 'com.voleybolyildizi.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 3
+        versionName '3.1'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+// Oyunun derlenmiş tek dosyası (../index.html) her derlemede uygulamanın içine kopyalanır.
+// Sync: assets klasöründe index.html dışında eski bir dosya kalırsa silinir.
+tasks.register('copyGame', Sync) {
+    def game = rootProject.file('../index.html')
+    doFirst {
+        if (!game.exists() || game.length() < 500000)
+            throw new GradleException("../index.html yok ya da eski görünüyor: önce 'bash build.sh' çalıştır.")
+    }
+    inputs.file game
+    from game
+    into 'src/main/assets'
+}
+preBuild.dependsOn 'copyGame'
